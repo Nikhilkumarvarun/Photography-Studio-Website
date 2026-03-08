@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: photography-backend
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/studio_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+
+server:
+  port: 5050
+
+# CORS is handled in WebConfig; in production restrict to your frontend origin.
+# S3 / Cloudinary placeholders for media storage (configure in application-prod.yml)
+app:
+  media:
+    storage-type: local
+    # s3-bucket: your-bucket
+    # cdn-base-url: https://your-cdn.cloudfront.net
